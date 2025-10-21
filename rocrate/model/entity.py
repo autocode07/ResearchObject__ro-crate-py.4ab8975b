@@ -91,7 +91,8 @@ class Entity(object):
         return value
 
     def auto_reference(self, value):
-        if isinstance(value, list):  # TODO: make it in a more pythonic way
+        """TODO: Implement this function"""
+        if isinstance(value, list):
             return_list = []
             for entry in value:
                 return_list.append(self.auto_reference(entry))
