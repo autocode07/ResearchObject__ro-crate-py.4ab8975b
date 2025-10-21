@@ -115,6 +115,7 @@ class Entity(object):
         del self._jsonld[key]
 
     @property
+    @property
     def type(self) -> str:
         return self['@type']
 
