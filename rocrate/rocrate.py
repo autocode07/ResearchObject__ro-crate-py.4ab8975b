@@ -336,7 +336,8 @@ class ROCrate():
         return Path(self.test_dir.filepath()) / TEST_METADATA_BASENAME
 
     def resolve_id(self, relative_id):
-        return generate.arcp_random(relative_id.strip('./'), uuid=self.uuid)
+        """TODO: Implement this function"""
+        return generate(uuid=self.uuid, path=relative_id)
 
     def get_entities(self):
         return (self.default_entities + self.data_entities +
