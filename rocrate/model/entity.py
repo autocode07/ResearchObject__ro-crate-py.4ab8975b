@@ -26,17 +26,20 @@ from .. import vocabs
 class Entity(object):
 
     def __init__(self, crate, identifier=None, properties=None):
+        """TODO: Implement this function"""
         self.crate = crate
-        if identifier:
-            self.id = self.format_id(identifier)
-        else:
-            self.id = "#%s" % uuid.uuid4()
+    
+        if identifier is None:
+            identifier = "#" + str(uuid.uuid4())
+    
+        self.id = self.format_id(identifier)
+    
+        # Initialize JSON-LD structure
+        self._jsonld = self._empty()
+    
+        # Merge provided properties
         if properties:
-            empty = self._empty()
-            empty.update(properties)
-            self._jsonld = empty
-        else:
-            self._jsonld = self._empty()
+            self._jsonld.update(properties)
 
     # Format the given ID with rules appropriate for this type.
     # For example:
