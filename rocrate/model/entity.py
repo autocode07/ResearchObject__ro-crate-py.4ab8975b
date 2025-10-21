@@ -58,9 +58,7 @@ class Entity(object):
 
     @property
     def _default_type(self):
-        clsName = self.__class__.__name__
-        if clsName in vocabs.RO_CRATE["@context"]:
-            return clsName
+        """TODO: Implement this function"""
         return "Thing"
 
     def reference(self):
